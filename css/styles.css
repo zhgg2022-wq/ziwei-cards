@@ -293,9 +293,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: clamp(7.5px, 1.8cqw, 10px);
-  letter-spacing: 0.06em;
-  opacity: 0.85;
+  gap: 3px;
+  font-size: clamp(6.5px, 1.55cqw, 9.5px);
+  letter-spacing: 0.03em;
+  opacity: 0.86;
+  white-space: nowrap;
   z-index: 1;
 }
 

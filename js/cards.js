@@ -28,7 +28,7 @@ window.ZIWEI_DECK = [
     reversed: { keywords: ['懒散拖延', '逃避压力', '缺乏冲劲', '玻璃心', '安于舒适'], summary: '可能因为太追求舒服而把该做的事一拖再拖；用温和的小目标启动行动，避免温水煮青蛙。' }
   },
   {
-    id: 'zw06', name: '廉贞', py: 'LIAN ZHEN', group: 'major', groupLabel: '十四主星', element: '丁火', symbol: '赤焰莲花', polarity: 'neutral',
+    id: 'zw06', name: '廉贞', py: 'LIAN ZHEN', group: 'major', groupLabel: '十四主星', element: '丁火 · 己土', symbol: '赤焰莲花', polarity: 'neutral',
     upright: { keywords: ['烈性魅力', '公关交际', '规则洞察', '情感浓烈', '创意突破'], summary: '次桃花与律法之星，兼具敏锐直觉、强大吸引力与鲜明底线，适合公关、设计、沟通与破格创新。' },
     reversed: { keywords: ['执念较劲', '情绪上头', '人际复杂', '自我折磨', '边界失衡'], summary: '容易在感情、原则或输赢上钻牛角尖；先降温抽离一步，看清什么是真正值得投入的。' }
   },
@@ -43,7 +43,7 @@ window.ZIWEI_DECK = [
     reversed: { keywords: ['多愁善感', '情绪内耗', '优柔寡断', '隐忍委屈', '安全焦虑'], summary: '心里想得多、说得少，容易在夜深时放大担忧；找一个信任的人坦诚聊聊，月光就会重新柔和。' }
   },
   {
-    id: 'zw09', name: '贪狼', py: 'TAN LANG', group: 'major', groupLabel: '十四主星', element: '甲木', symbol: '孤月银狼', polarity: 'neutral',
+    id: 'zw09', name: '贪狼', py: 'TAN LANG', group: 'major', groupLabel: '十四主星', element: '甲木 · 癸水', symbol: '孤月银狼', polarity: 'neutral',
     upright: { keywords: ['多元魅力', '欲望驱动', '才艺灵感', '社交活跃', '野心机遇'], summary: '大桃花与才艺之星。对生活充满好奇与渴望，极利于拓展人脉、展示魅力、学习新技能与把握机遇。' },
     reversed: { keywords: ['贪多嚼不烂', '三分钟热度', '浮躁分心', '诱惑干扰', '虚荣攀比'], summary: '选项与欲望太多容易分散火力；收拢注意力锁定最核心的 1～2 件事，反而收获更丰。' }
   },
@@ -63,7 +63,7 @@ window.ZIWEI_DECK = [
     reversed: { keywords: ['好为人师', '老成固执', '自找麻烦', '孤高挑剔', '操心过多'], summary: '太爱替别人操心或讲道理容易让人吃不消；管好自己的节奏、把选择权还给他人更轻松。' }
   },
   {
-    id: 'zw13', name: '七杀', py: 'QI SHA', group: 'major', groupLabel: '十四主星', element: '庚金', symbol: '镇岳长剑', polarity: 'neutral',
+    id: 'zw13', name: '七杀', py: 'QI SHA', group: 'major', groupLabel: '十四主星', element: '庚金 · 丁火', symbol: '镇岳长剑', polarity: 'neutral',
     upright: { keywords: ['果敢冲锋', '雷厉风行', '魄力破局', '独立担当', '大刀阔斧'], summary: '孤克肃杀却极富魄力的将星。适合快速斩断拖泥带水、开拓新战场，越有挑战越能激发出真本事。' },
     reversed: { keywords: ['急躁硬碰', '精力耗竭', '孤军奋战', '冲动决裂', '情绪紧绷'], summary: '锋芒过利容易误伤关系或把自己逼到极限；学会收剑蓄力、留点缓冲空间才能走得长远。' }
   },
@@ -107,12 +107,12 @@ window.ZIWEI_DECK = [
 
   // ==================== 六煞星 ====================
   {
-    id: 'zw21', name: '擎羊', py: 'QING YANG', group: 'malefic', groupLabel: '六煞星', element: '庚金', symbol: '盘角战羊', polarity: 'negative',
+    id: 'zw21', name: '擎羊', py: 'QING YANG', group: 'malefic', groupLabel: '六煞星', element: '庚金 · 丙火', symbol: '盘角战羊', polarity: 'negative',
     upright: { keywords: ['尖锐冲突', '直冲突破', '果决切割', '竞争压力', '留意擦伤'], summary: '刚烈锋利的刑伤星。一方面容易引爆摩擦或急躁碰撞，另一方面也代表突破瓶颈的爆发冲劲。' },
     reversed: { keywords: ['收敛锋芒', '冷处理降温', '暗中较劲', '回避正面', '修复余波'], summary: '硬碰硬只会徒增损耗；先收一收火气，把锋利变成专注力去攻克手头目标更划算。' }
   },
   {
-    id: 'zw22', name: '陀罗', py: 'TUO LUO', group: 'malefic', groupLabel: '六煞星', element: '辛金', symbol: '旋纹陀螺', polarity: 'negative',
+    id: 'zw22', name: '陀罗', py: 'TUO LUO', group: 'malefic', groupLabel: '六煞星', element: '辛金 · 丁火', symbol: '旋纹陀螺', polarity: 'negative',
     upright: { keywords: ['原地纠缠', '拖延磨砺', '反复拉扯', '执着深挖', '节奏缓慢'], summary: '旋绕不前却极能磨出耐心的煞星。容易出现“快好了又卡住”的拖延感，但也适合深度钻研磨功夫。' },
     reversed: { keywords: ['跳出循环', '准备松绑', '剪断纠葛', '失去耐心', '渐见起色'], summary: '一直在原地打转的消耗终于开始减速，勇敢做出那个你拖了很久的干脆决定吧。' }
   },
@@ -161,22 +161,22 @@ window.ZIWEI_DECK = [
 
   // ==================== 四化 ====================
   {
-    id: 'sh01', name: '化禄', py: 'HUA LU', group: 'sihua', groupLabel: '四化飞星', element: '土', symbol: '丰盈宝瓶', polarity: 'positive',
+    id: 'sh01', name: '化禄', py: 'HUA LU', group: 'sihua', groupLabel: '四化飞星', element: '', symbol: '丰盈宝瓶', polarity: 'positive',
     upright: { keywords: ['顺遂丰收', '财缘双丰', '乐观舒展', '机会敞开', '缘起美好'], summary: '四化中最讨喜的“增福剂”。代表资源流入、心情愉悦、事情自然顺畅推进，像春天播种自带暖阳。' },
     reversed: { keywords: ['来去匆匆', '疏于留存', '过度乐观', '散漫安逸', '回报打折'], summary: '好运气到了也要懂得及时接住和落袋为安，避免因为太过顺心而放松细节管理。' }
   },
   {
-    id: 'sh02', name: '化权', py: 'HUA QUAN', group: 'sihua', groupLabel: '四化飞星', element: '火', symbol: '曜金权杖', polarity: 'positive',
+    id: 'sh02', name: '化权', py: 'HUA QUAN', group: 'sihua', groupLabel: '四化飞星', element: '', symbol: '曜金权杖', polarity: 'positive',
     upright: { keywords: ['掌控主导', '能力跃升', '果断推进', '成就野心', '担当重任'], summary: '赋予强大能量与话语权的“执行器”。非常适合争取主动权、立定规则、攻克硬骨头并脱颖而出。' },
     reversed: { keywords: ['强势霸道', '控制过头', '引发对抗', '压力爆表', '难以放权'], summary: '太想事事由自己说了算容易让周围人紧绷；试着适度放手协作，掌控力反而更稳固。' }
   },
   {
-    id: 'sh03', name: '化科', py: 'HUA KE', group: 'sihua', groupLabel: '四化飞星', element: '木', symbol: '桂冠玉牌', polarity: 'positive',
+    id: 'sh03', name: '化科', py: 'HUA KE', group: 'sihua', groupLabel: '四化飞星', element: '', symbol: '桂冠玉牌', polarity: 'positive',
     upright: { keywords: ['声名清贵', '贵人解厄', '口碑认可', '斯文优雅', '灵感清晰'], summary: '四化中最温柔体面的“缓冲垫”。利于考试、求职、形象口碑提升，遇急事往往能体面化解。' },
     reversed: { keywords: ['虚名累人', '爱面子', '过度粉饰', '进度偏缓', '难做决断'], summary: '为了维持体面或别人眼中的好印象可能会委屈自己；诚实面对真实需求才是最舒坦的。' }
   },
   {
-    id: 'sh04', name: '化忌', py: 'HUA JI', group: 'sihua', groupLabel: '四化飞星', element: '水', symbol: '缠结双环', polarity: 'negative',
+    id: 'sh04', name: '化忌', py: 'HUA JI', group: 'sihua', groupLabel: '四化飞星', element: '', symbol: '缠结双环', polarity: 'negative',
     upright: { keywords: ['执念牵挂', '卡点考验', '收束归档', '过度投入', '必修功课'], summary: '未必等于坏事，而是你此刻“最放不下、最耗心神”的地方。直面执念、及时止损或专注深挖反而能脱胎换骨。' },
     reversed: { keywords: ['执念松绑', '走出牛角尖', '压力退散', '看开释怀', '迎来转机'], summary: '原本紧紧拽住你的心结正在松开！一旦不再反复纠缠同一点，新的可能性立刻就会浮现。' }
   }

@@ -55,7 +55,7 @@
       <div class="zw-card-art group-${card.group}">
         <div class="zw-card-top">
           <span>${escapeHtml(card.groupLabel)}</span>
-          <span>${escapeHtml(card.element)}</span>
+          ${card.element ? `<span>${escapeHtml(card.element)}</span>` : ''}
         </div>
         <div class="zw-emblem">
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${iconSvg}</svg>
@@ -524,7 +524,7 @@
               <span class="group-pill ${card.group}">${escapeHtml(card.groupLabel)}</span>
               <span class="reading-card-en">${escapeHtml(card.py)}</span>
             </div>
-            <div class="reading-meta-line">五行：${escapeHtml(card.element)} · 象征意象：${escapeHtml(card.symbol)}</div>
+            <div class="reading-meta-line">${card.element ? `五行：${escapeHtml(card.element)} · ` : ''}象征意象：${escapeHtml(card.symbol)}</div>
             <div class="keyword-group">${data.keywords.map((kw) => `<span class="kw-chip ${reversed ? 'reversed' : ''}">${escapeHtml(kw)}</span>`).join('')}</div>
             <p class="reading-summary">${escapeHtml(data.summary)}</p>
           </div>
@@ -580,7 +580,7 @@
     el.lightboxTitle.textContent = card.name;
     el.lightboxOrient.textContent = reversed ? '逆位' : '正位';
     el.lightboxOrient.className = `orientation-pill ${reversed ? 'reversed' : 'upright'}`;
-    el.lightboxSub.textContent = `${card.groupLabel} · ${card.element} · 意象：${card.symbol}`;
+    el.lightboxSub.textContent = `${card.groupLabel}${card.element ? ` · ${card.element}` : ''} · 意象：${card.symbol}`;
     el.lightboxCardWrap.innerHTML = renderCardArt(card);
     el.lightboxCardWrap.classList.toggle('is-reversed', reversed && !state.lightboxTempUpright);
 
