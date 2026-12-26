@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070d1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>紫微星卡 · 静思占卜</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d1e'/%3E%3Crect x='13' y='9' width='38' height='46' rx='5' fill='none' stroke='%23e8c882' stroke-width='2.5'/%3E%3Cpath d='M22 39 L26 24 L32 32 L38 24 L42 39 Z' fill='none' stroke='%23e8c882' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body>
+  <!-- 暗蓝色星光背景 + 星月与星座几何点缀（纯 SVG/CSS，零卡顿） -->
+  <div class="ambient-bg" aria-hidden="true">
+    <svg class="celestial-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="1220" cy="180" r="190" fill="none" stroke="rgba(182,206,255,0.06)" stroke-width="1"/>
+      <circle cx="1220" cy="180" r="138" fill="none" stroke="rgba(229,203,148,0.07)" stroke-width="1" stroke-dasharray="4 7"/>
+      <circle cx="180" cy="720" r="210" fill="none" stroke="rgba(182,206,255,0.05)" stroke-width="1"/>
+      <circle cx="180" cy="720" r="140" fill="none" stroke="rgba(229,203,148,0.05)" stroke-width="1" stroke-dasharray="3 8"/>
+      <path d="M1236 116 A56 56 0 1 0 1280 202 A44 44 0 1 1 1236 116 Z" fill="rgba(240,224,186,0.085)" stroke="rgba(240,224,186,0.18)" stroke-width="1"/>
+      <polyline points="90,140 165,112 248,162 315,120" fill="none" stroke="rgba(196,216,255,0.11)" stroke-width="1"/>
+      <circle cx="90" cy="140" r="2.2" fill="rgba(246,232,198,0.55)"/>
+      <circle cx="165" cy="112" r="1.8" fill="rgba(202,222,255,0.5)"/>
+      <circle cx="248" cy="162" r="2.6" fill="rgba(246,232,198,0.6)"/>
+      <circle cx="315" cy="120" r="1.7" fill="rgba(202,222,255,0.45)"/>
+      <polyline points="1130,740 1218,705 1295,768 1368,722" fill="none" stroke="rgba(196,216,255,0.1)" stroke-width="1"/>
+      <circle cx="1130" cy="740" r="2" fill="rgba(202,222,255,0.45)"/>
+      <circle cx="1218" cy="705" r="2.5" fill="rgba(246,232,198,0.55)"/>
+      <circle cx="1295" cy="768" r="1.8" fill="rgba(202,222,255,0.45)"/>
+      <circle cx="1368" cy="722" r="2.2" fill="rgba(246,232,198,0.5)"/>
+      <path d="M180 280 L183.5 292.5 L196 296 L183.5 299.5 L180 312 L176.5 299.5 L164 296 L176.5 292.5 Z" fill="rgba(246,230,190,0.42)"/>
+      <path d="M1060 250 L1062.8 259.2 L1072 262 L1062.8 264.8 L1060 274 L1057.2 264.8 L1048 262 L1057.2 259.2 Z" fill="rgba(210,226,255,0.38)"/>
+      <path d="M350 610 L352.5 618.5 L361 621 L352.5 623.5 L350 632 L347.5 623.5 L339 621 L347.5 618.5 Z" fill="rgba(246,230,190,0.34)"/>
+      <path d="M1195 510 L1198 521 L1209 524 L1198 527 L1195 538 L1192 527 L1181 524 L1192 521 Z" fill="rgba(246,230,190,0.36)"/>
+    </svg>
+    <div class="starlight-field">
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">✧</span>
+      <span class="sparkle s3">✦</span>
+      <span class="sparkle s4">✧</span>
+      <span class="sparkle s5">✦</span>
+      <span class="sparkle s6">✧</span>
+    </div>
+  </div>
+
+  <!-- 顶部导航栏 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="btnBackHome" class="icon-btn hidden" type="button" aria-label="返回牌阵选择">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>牌阵</span>
+        </button>
+        <div id="brandLogo" class="brand">
+          <span class="brand-sigil" aria-hidden="true">✦</span>
+          <div class="brand-text">
+            <span class="brand-title">紫微星卡</span>
+            <span class="brand-sub">星曜 + 四化 · 原创矢量 34张</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="headerSpreadTitle" class="header-center hidden">
+        <span class="header-spread-name" id="topSpreadName">经典三张星阵</span>
+        <span class="header-spread-sub" id="topSpreadCount">3 张</span>
+      </div>
+
+      <div class="header-right">
+        <button id="btnResetDraw" class="icon-btn subtle hidden" type="button" aria-label="重新洗牌抽牌" title="重新洗牌">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span class="hide-xs">重抽</span>
+        </button>
+        <button id="btnOpenHistory" class="icon-btn" type="button" aria-label="查看本地抽牌记录">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="hide-xs">记录</span>
+          <span id="historyBadge" class="badge hidden">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== 界面一：牌阵选择 ==================== -->
+    <section id="viewSpreads" class="view view-spreads active">
+      <div class="hero">
+        <p class="hero-kicker">✧ Zi Wei Dou Shu · 东方星曜与四化 ✧</p>
+        <h1 class="hero-title">选择你的星卡阵</h1>
+        <p class="hero-desc">十四主星 + 六吉（含天魁天钺）+ 六煞 + 红鸾天喜 + 禄存天马 + 四化共 34 张原创矢量星卡 · 无限高清 · 真随机洗牌</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="牌阵分类">
+        <button class="filter-tab active" data-category="all" role="tab" aria-selected="true" type="button">全部牌阵</button>
+        <button class="filter-tab" data-category="three" role="tab" aria-selected="false" type="button">三张主打</button>
+        <button class="filter-tab" data-category="single" role="tab" aria-selected="false" type="button">单张快抽</button>
+        <button class="filter-tab" data-category="advanced" role="tab" aria-selected="false" type="button">进阶牌阵</button>
+      </div>
+
+      <div id="spreadGrid" class="spread-grid" aria-live="polite"></div>
+
+      <footer class="home-footer">
+        <p>全部 34 张牌面均由原创 SVG 矢量代码实时绘制（每颗星曜配有专属动物/器物象征与中文星名）· 记录仅保存在本地浏览器</p>
+        <p class="disclaimer">提示：传统紫微斗数多以命盘宫位与星曜亮度论吉凶，本工具将其创新为正逆位启发星卡，仅供自我觉察与日常参考。</p>
+      </footer>
+    </section>
+
+    <!-- ==================== 界面二：抽牌舞台 & 下方解读 ==================== -->
+    <section id="viewDraw" class="view view-draw">
+      <div class="draw-stage-wrapper">
+        <div class="intent-bar">
+          <div class="intent-input-wrap">
+            <svg class="intent-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <input id="questionInput" type="text" maxlength="100" enterkeyhint="done" placeholder="写下想问的问题（可不填）" autocomplete="off">
+            <div class="intent-actions">
+              <button id="btnClearQuestion" class="clear-input-btn hidden" type="button" aria-label="清空问题">×</button>
+              <button id="btnSaveQuestion" class="save-question-btn hidden" type="button">保存</button>
+            </div>
+          </div>
+          <label class="toggle-chip" title="随机 50/50 判定正位或逆位；关闭后仅抽正位">
+            <input id="toggleReversed" type="checkbox" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label">包含逆位</span>
+          </label>
+        </div>
+
+        <div id="sampleQuestions" class="sample-questions"></div>
+
+        <div class="table-surface">
+          <div class="table-meta">
+            <span id="drawStatusText" class="status-text">静心片刻，点击随机洗牌抽取，或从 34 张星卡中亲自点选</span>
+            <span id="drawProgressBadge" class="progress-badge">0 / 3</span>
+          </div>
+
+          <div id="spreadCanvas" class="spread-canvas"></div>
+
+          <div class="stage-controls">
+            <div id="controlsSetup" class="controls-row">
+              <button id="btnQuickDraw" class="btn btn-primary" type="button">
+                <span aria-hidden="true">✦</span>
+                <span>真随机洗牌抽取</span>
+              </button>
+              <button id="btnManualMode" class="btn btn-ghost" type="button">
+                <span>亲自选牌</span>
+              </button>
+            </div>
+
+            <div id="controlsReveal" class="controls-row hidden">
+              <button id="btnFlipAll" class="btn btn-primary" type="button">
+                <span>全部翻开</span>
+              </button>
+            </div>
+
+            <div id="manualDeckArea" class="manual-deck-area hidden">
+              <div class="manual-deck-head">
+                <span id="manualDeckHint">请凭直觉从 34 张星卡中依次点选 <strong>3</strong> 张</span>
+                <button id="btnCancelManual" class="text-link" type="button">改为一键随机</button>
+              </div>
+              <div class="manual-deck-scroller">
+                <div id="manualDeckRow" class="manual-deck-row"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="scrollCue" class="scroll-cue hidden" type="button" aria-label="下滑查看星曜基础解读">
+          <span>下滑查看星曜与四化解读</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <!-- 下方解读区 -->
+      <section id="readingSection" class="reading-section hidden" aria-label="星曜基础解读">
+        <div class="reading-divider">
+          <span class="divider-line"></span>
+          <span class="divider-gem">✧ 星曜与四化解读 ✧</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <div class="reading-header">
+          <div class="reading-title-block">
+            <h2 id="readingSpreadTitle">经典三张星阵</h2>
+            <p id="readingQuestionDisplay" class="reading-question"></p>
+          </div>
+          <div id="readingSummaryStats" class="reading-stats"></div>
+        </div>
+
+        <div id="readingCardsList" class="reading-cards-list"></div>
+
+        <div class="reading-note-card">
+          <div class="note-card-head">
+            <span class="note-title">✦ 星象随记</span>
+            <span id="noteSavedHint" class="note-saved-hint">自动同步到本地记录</span>
+          </div>
+          <textarea id="readingNoteInput" rows="3" placeholder="记录这组星曜带给你的直觉联想、现实对应或后续验证…"></textarea>
+          <div class="note-actions">
+            <button id="btnSaveNote" class="btn btn-sm btn-ghost" type="button">保存笔记</button>
+            <button id="btnCopySummary" class="btn btn-sm btn-ghost" type="button">复制文字摘要</button>
+            <button id="btnDrawAgainBottom" class="btn btn-sm btn-primary" type="button">再抽一次</button>
+          </div>
+        </div>
+
+        <p class="reading-footer-note">随机算法：<code>crypto.getRandomValues()</code> 拒绝采样 + Fisher-Yates 无偏洗牌 · 每张牌独立 50/50 判定正逆位（若已开启逆位）。</p>
+      </section>
+    </section>
+  </main>
+
+  <!-- 历史记录侧边抽屉 -->
+  <div id="historyBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="historyDrawer" class="history-drawer hidden" aria-label="本地抽牌记录">
+    <div class="drawer-header">
+      <div>
+        <h2>本地星卡记录</h2>
+        <p id="historySubtitle" class="drawer-sub">保存于当前浏览器，最多保留最新 100 条</p>
+      </div>
+      <button id="btnCloseHistory" class="icon-btn icon-only" type="button" aria-label="关闭记录">×</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+    <div class="drawer-footer">
+      <button id="btnClearHistory" class="btn btn-sm btn-danger-ghost" type="button">清空全部记录</button>
+    </div>
+  </aside>
+
+  <!-- 牌面高清矢量放大查看器 -->
+  <div id="cardLightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="星卡放大预览">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <div class="lightbox-caption">
+          <span id="lightboxPos" class="lightbox-pos">本心能量</span>
+          <span id="lightboxTitle" class="lightbox-title">紫微</span>
+          <span id="lightboxOrient" class="orientation-pill upright">正位</span>
+        </div>
+        <button id="btnCloseLightbox" class="icon-btn icon-only lightbox-close" type="button" aria-label="关闭放大预览">×</button>
+      </div>
+
+      <div class="lightbox-stage" id="lightboxStage">
+        <button id="btnLightboxPrev" class="lightbox-nav prev" type="button" aria-label="上一张">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div id="lightboxCardWrap" class="lightbox-card-wrap"></div>
+        <button id="btnLightboxNext" class="lightbox-nav next" type="button" aria-label="下一张">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="lightbox-bottom">
+        <span id="lightboxSub" class="lightbox-sub">十四主星 · 己土 · 帝王皇冠</span>
+        <button id="btnToggleUprightView" class="lightbox-upright-btn hidden" type="button">临时正置看图</button>
+        <span id="lightboxCounter" class="lightbox-counter">1 / 3</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/icons.js?v=1"></script>
+  <script src="js/cards.js?v=1"></script>
+  <script src="js/spreads.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

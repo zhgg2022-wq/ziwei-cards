@@ -1,0 +1,17 @@
+{
+  "name": "紫微星卡 · 静思占卜",
+  "short_name": "紫微星卡",
+  "description": "原创暗蓝星图矢量 34 张紫微斗数星曜与四化抽牌工具（十四主星 + 六吉 + 六煞 + 红鸾天喜 + 禄存天马 + 四化）。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070d1e",
+  "theme_color": "#070d1e",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23070d1e'/%3E%3Crect x='22' y='16' width='84' height='96' rx='10' fill='none' stroke='%23e8c882' stroke-width='4'/%3E%3Cpath d='M38 78 L46 48 L64 64 L82 48 L90 78 Z' fill='none' stroke='%23e8c882' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='64' cy='38' r='6' fill='%23e8c882'/%3E%3C/svg%3E",
+      "sizes": "128x128",
+      "type": "image/svg+xml"
+    }
+  ]
+}
