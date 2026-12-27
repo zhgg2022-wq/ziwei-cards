@@ -9,7 +9,7 @@
   <title>紫微星卡 · 静思占卜</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d1e'/%3E%3Crect x='13' y='9' width='38' height='46' rx='5' fill='none' stroke='%23e8c882' stroke-width='2.5'/%3E%3Cpath d='M22 39 L26 24 L32 32 L38 24 L42 39 Z' fill='none' stroke='%23e8c882' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
   <!-- 暗蓝色星光背景 + 星月与星座几何点缀（纯 SVG/CSS，零卡顿） -->
@@ -97,6 +97,14 @@
         <button class="filter-tab" data-category="advanced" role="tab" aria-selected="false" type="button">进阶牌阵</button>
       </div>
 
+      <div class="global-pref-bar">
+        <label class="toggle-chip global-toggle" title="一次设置，对全部牌阵生效并永久记住">
+          <input id="toggleReversed" type="checkbox" checked>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">全局：包含逆位<small>（全部牌阵通用）</small></span>
+        </label>
+      </div>
+
       <div id="spreadGrid" class="spread-grid" aria-live="polite"></div>
 
       <footer class="home-footer">
@@ -117,11 +125,6 @@
               <button id="btnSaveQuestion" class="save-question-btn hidden" type="button">保存</button>
             </div>
           </div>
-          <label class="toggle-chip" title="随机 50/50 判定正位或逆位；关闭后仅抽正位">
-            <input id="toggleReversed" type="checkbox" checked>
-            <span class="toggle-track"><span class="toggle-thumb"></span></span>
-            <span class="toggle-label">包含逆位</span>
-          </label>
         </div>
 
         <div id="sampleQuestions" class="sample-questions"></div>
@@ -129,7 +132,10 @@
         <div class="table-surface">
           <div class="table-meta">
             <span id="drawStatusText" class="status-text">静心片刻，点击随机洗牌抽取，或从 34 张星卡中亲自点选</span>
-            <span id="drawProgressBadge" class="progress-badge">0 / 3</span>
+            <div class="table-meta-right">
+              <span id="modeIndicator" class="mode-pill">正逆位</span>
+              <span id="drawProgressBadge" class="progress-badge">0 / 3</span>
+            </div>
           </div>
 
           <div id="spreadCanvas" class="spread-canvas"></div>
@@ -257,6 +263,6 @@
   <script src="js/icons.js?v=1"></script>
   <script src="js/cards.js?v=2"></script>
   <script src="js/spreads.js?v=2"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>

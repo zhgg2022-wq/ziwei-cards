@@ -94,6 +94,7 @@
     btnClearQuestion: document.getElementById('btnClearQuestion'),
     btnSaveQuestion: document.getElementById('btnSaveQuestion'),
     toggleReversed: document.getElementById('toggleReversed'),
+    modeIndicator: document.getElementById('modeIndicator'),
     sampleQuestions: document.getElementById('sampleQuestions'),
     drawStatusText: document.getElementById('drawStatusText'),
     drawProgressBadge: document.getElementById('drawProgressBadge'),
@@ -271,6 +272,11 @@
     switchView('draw');
   }
 
+  function syncReversedUI() {
+    el.toggleReversed.checked = state.allowReversed;
+    if (el.modeIndicator) el.modeIndicator.textContent = state.allowReversed ? '正逆位' : '仅正位';
+  }
+
   function loadReversedPref() {
     try {
       const raw = localStorage.getItem(PREF_REVERSED_KEY);
@@ -278,7 +284,7 @@
         state.allowReversed = raw === 'true';
       }
     } catch { /* ignore storage errors */ }
-    el.toggleReversed.checked = state.allowReversed;
+    syncReversedUI();
   }
 
   function saveReversedPref(val) {
@@ -286,6 +292,7 @@
     try {
       localStorage.setItem(PREF_REVERSED_KEY, String(state.allowReversed));
     } catch { /* ignore storage errors */ }
+    syncReversedUI();
   }
 
   function resetDrawState() {
@@ -705,11 +712,11 @@
     const rec = state.history.find((r) => r.id === id);
     const spread = rec && getSpreadById(rec.spreadId);
     if (!spread) return;
-    state.currentSpread = spread; state.question = rec.question || ''; state.allowReversed = rec.allowReversed !== false;
+    state.currentSpread = spread; state.question = rec.question || '';
     state.activeRecordId = rec.id; state.isViewingHistory = true;
     state.drawn = rec.cards.map((c) => ({ card: getCardById(c.cardId) || DECK[0], reversed: !!c.reversed, revealed: true }));
     state.phase = 'revealed';
-    el.questionInput.value = state.question; el.toggleReversed.checked = state.allowReversed; el.readingNoteInput.value = rec.note || '';
+    el.questionInput.value = state.question; el.readingNoteInput.value = rec.note || '';
     el.topSpreadName.textContent = spread.name; el.topSpreadCount.textContent = `${spread.count} 张 · ${spread.subtitle}`;
     closeHistoryDrawer(); switchView('draw'); renderDrawUI(); showToast('已恢复该条历史记录');
   }
@@ -727,7 +734,8 @@
     el.questionInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commitQuestionSave(); } });
     el.btnSaveQuestion.addEventListener('click', commitQuestionSave);
     el.btnClearQuestion.addEventListener('click', () => { el.questionInput.value = ''; if (!state.activeRecordId) state.question = ''; renderSampleQuestions(); updateQuestionBtnState(); el.questionInput.focus(); });
-    el.toggleReversed.addEventListener('change', () => { saveReversedPref(el.toggleReversed.checked); showToast(state.allowReversed ? '已开启正逆位随机（已记住）' : '当前仅抽正位（已记住）'); });
+    el.toggleReversed.addEventListener('change', () => { saveReversedPref(el.toggleReversed.checked); showToast(state.allowReversed ? '全局已设为：包含正逆位' : '全局已设为：仅抽正位'); });
+    window.addEventListener('storage', (e) => { if (e.key === PREF_REVERSED_KEY) loadReversedPref(); });
     el.btnQuickDraw.addEventListener('click', quickRandomDraw);
     el.btnManualMode.addEventListener('click', startManualPick);
     el.btnCancelManual.addEventListener('click', quickRandomDraw);
