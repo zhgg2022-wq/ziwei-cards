@@ -294,6 +294,8 @@
     state.shuffledDeck = shuffleArray(DECK);
     state.drawn = [];
     state.pickedDeckIndices = new Set();
+    state.question = '';
+    el.questionInput.value = '';
     state.activeRecordId = null;
     state.isViewingHistory = false;
     el.readingNoteInput.value = '';
