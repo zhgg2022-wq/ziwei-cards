@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'ziwei_cards_history_v1';
+  const PREF_REVERSED_KEY = 'ziwei_cards_allow_reversed_v1';
   const MAX_HISTORY = 100;
 
   const DECK = window.ZIWEI_DECK || [];
@@ -270,8 +271,26 @@
     switchView('draw');
   }
 
+  function loadReversedPref() {
+    try {
+      const raw = localStorage.getItem(PREF_REVERSED_KEY);
+      if (raw === 'true' || raw === 'false') {
+        state.allowReversed = raw === 'true';
+      }
+    } catch { /* ignore storage errors */ }
+    el.toggleReversed.checked = state.allowReversed;
+  }
+
+  function saveReversedPref(val) {
+    state.allowReversed = !!val;
+    try {
+      localStorage.setItem(PREF_REVERSED_KEY, String(state.allowReversed));
+    } catch { /* ignore storage errors */ }
+  }
+
   function resetDrawState() {
     state.phase = 'idle';
+    loadReversedPref();
     state.shuffledDeck = shuffleArray(DECK);
     state.drawn = [];
     state.pickedDeckIndices = new Set();
@@ -706,7 +725,7 @@
     el.questionInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commitQuestionSave(); } });
     el.btnSaveQuestion.addEventListener('click', commitQuestionSave);
     el.btnClearQuestion.addEventListener('click', () => { el.questionInput.value = ''; if (!state.activeRecordId) state.question = ''; renderSampleQuestions(); updateQuestionBtnState(); el.questionInput.focus(); });
-    el.toggleReversed.addEventListener('change', () => { state.allowReversed = el.toggleReversed.checked; showToast(state.allowReversed ? '已开启正逆位随机' : '当前仅抽正位'); });
+    el.toggleReversed.addEventListener('change', () => { saveReversedPref(el.toggleReversed.checked); showToast(state.allowReversed ? '已开启正逆位随机（已记住）' : '当前仅抽正位（已记住）'); });
     el.btnQuickDraw.addEventListener('click', quickRandomDraw);
     el.btnManualMode.addEventListener('click', startManualPick);
     el.btnCancelManual.addEventListener('click', quickRandomDraw);
@@ -749,6 +768,7 @@
     });
   }
 
+  loadReversedPref();
   loadHistory();
   renderSpreadGrid();
   bindEvents();
