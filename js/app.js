@@ -197,6 +197,7 @@
       showToast('已自动保存到本地记录');
     }
     persistHistory();
+    if (window.PaipanCloudAuth) window.PaipanCloudAuth.syncRecord(record);
   }
 
   function saveNoteOnly() {
@@ -205,6 +206,7 @@
     if (idx >= 0) {
       state.history[idx].note = el.readingNoteInput.value.trim();
       persistHistory();
+      if (window.PaipanCloudAuth) window.PaipanCloudAuth.syncRecord(state.history[idx]);
       el.noteSavedHint.textContent = '笔记已保存 ✓';
       showToast('随记已保存到本地');
       setTimeout(() => { el.noteSavedHint.textContent = '自动同步到本地记录'; }, 2000);
@@ -702,9 +704,12 @@
     `).join('');
     el.historyList.querySelectorAll('.open-rec').forEach((b) => b.addEventListener('click', () => loadRecordIntoView(b.dataset.id)));
     el.historyList.querySelectorAll('.del-rec').forEach((b) => b.addEventListener('click', () => {
-      state.history = state.history.filter((r) => r.id !== b.dataset.id);
-      if (state.activeRecordId === b.dataset.id) state.activeRecordId = null;
-      persistHistory(); renderHistoryList(); showToast('已删除该条记录');
+      const id = b.dataset.id;
+      state.history = state.history.filter((r) => r.id !== id);
+      if (state.activeRecordId === id) state.activeRecordId = null;
+      persistHistory();
+      if (window.PaipanCloudAuth) window.PaipanCloudAuth.deleteRecord(id);
+      renderHistoryList(); showToast('已删除该条记录');
     }));
   }
 
@@ -758,7 +763,9 @@
     el.historyBackdrop.addEventListener('click', closeHistoryDrawer);
     el.btnClearHistory.addEventListener('click', () => {
       if (!state.clearArmed) { state.clearArmed = true; el.btnClearHistory.textContent = '再次点击确认清空'; setTimeout(() => { if (state.clearArmed) { state.clearArmed = false; el.btnClearHistory.textContent = '清空全部记录'; } }, 3500); return; }
-      state.history = []; state.activeRecordId = null; state.clearArmed = false; el.btnClearHistory.textContent = '清空全部记录'; persistHistory(); renderHistoryList(); showToast('已清空全部本地记录');
+      state.history = []; state.activeRecordId = null; state.clearArmed = false; el.btnClearHistory.textContent = '清空全部记录'; persistHistory();
+      if (window.PaipanCloudAuth) window.PaipanCloudAuth.clearAll();
+      renderHistoryList(); showToast('已清空全部记录');
     });
     el.btnCloseLightbox.addEventListener('click', closeLightbox);
     el.lightboxBackdrop.addEventListener('click', closeLightbox);
@@ -782,4 +789,13 @@
   loadHistory();
   renderSpreadGrid();
   bindEvents();
+  if (window.PaipanCloudAuth) {
+    window.PaipanCloudAuth.init({
+      appType: 'ziwei_cards',
+      getHistory: () => state.history,
+      setHistory: (arr) => { state.history = arr; persistHistory(); },
+      onSync: () => { if (!el.historyDrawer.classList.contains('hidden')) renderHistoryList(); },
+      onToast: showToast
+    });
+  }
 })();
